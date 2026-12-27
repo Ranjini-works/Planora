@@ -1,0 +1,72 @@
+/* Bloom design tokens. Change colours here, never inline hex values in components. */
+:root {
+  --bloom-canvas: #f7f4ee;
+  --bloom-surface: #fffcf7;
+  --bloom-surface-soft: #f0ece3;
+  --bloom-sidebar: #292622;
+  --bloom-sidebar-soft: #3a3631;
+  --bloom-sidebar-text: #f6f1ea;
+  --bloom-sidebar-muted: #a59d93;
+  --bloom-text: #292724;
+  --bloom-text-muted: #7a736c;
+  --bloom-text-subtle: #a39b92;
+  --bloom-border: #e5ded4;
+  --bloom-border-strong: #d6cdc0;
+  --bloom-focus: #8e6a86;
+
+  --bloom-lavender: #ece2ee;
+  --bloom-lavender-strong: #9a6f8f;
+  --bloom-sage: #dfe9da;
+  --bloom-sage-strong: #4f845e;
+  --bloom-peach: #f6e4d6;
+  --bloom-peach-strong: #b5714a;
+  --bloom-butter: #f2edd2;
+  --bloom-butter-strong: #8a7a2c;
+  --bloom-blue: #deebf1;
+  --bloom-blue-strong: #4b7d95;
+  --bloom-rose: #f5dfe2;
+  --bloom-rose-strong: #b05a68;
+  --bloom-mint: #dcefe8;
+  --bloom-mint-strong: #3f8a72;
+  --bloom-neutral: #ece8e1;
+  --bloom-neutral-strong: #6f685f;
+
+  --bloom-danger: #b4493f;
+  --bloom-danger-soft: #f7e1dd;
+  --bloom-success: #4f845e;
+  --bloom-warning: #a66d1f;
+  --bloom-warning-soft: #f6e8cf;
+
+  /* Calendar (image 3) */
+  --bloom-cal-bg: #111211;
+  --bloom-cal-panel: #1f201f;
+  --bloom-cal-panel-2: #2a2b2a;
+  --bloom-cal-text: #f2f2ee;
+  --bloom-cal-muted: #8d8f8a;
+  --bloom-cal-lime: #ddf477;
+  --bloom-cal-lime-2: #c9ea5c;
+  --bloom-cal-canvas: #ffffff;
+  --bloom-cal-header: #e9ecef;
+
+  /* Health (image 4) */
+  --bloom-health-bg: linear-gradient(160deg, #e6eff3 0%, #eef3ea 45%, #f4efe8 100%);
+
+  --bloom-radius-card: 20px;
+  --bloom-radius-control: 12px;
+  --bloom-radius-pill: 999px;
+  --bloom-shadow-card: 0 1px 2px rgba(41, 39, 36, 0.04), 0 6px 20px -12px rgba(41, 39, 36, 0.18);
+  --bloom-shadow-lift: 0 2px 4px rgba(41, 39, 36, 0.05), 0 16px 32px -16px rgba(41, 39, 36, 0.28);
+  --bloom-shadow-pop: 0 24px 60px -20px rgba(20, 18, 16, 0.45);
+
+  --bloom-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tones: put .tone-<name> on an element and use var(--tone-bg|--tone-ink) inside */
+.tone-lavender { --tone-bg: var(--bloom-lavender); --tone-ink: var(--bloom-lavender-strong); }
+.tone-sage { --tone-bg: var(--bloom-sage); --tone-ink: var(--bloom-sage-strong); }
+.tone-peach { --tone-bg: var(--bloom-peach); --tone-ink: var(--bloom-peach-strong); }
+.tone-butter { --tone-bg: var(--bloom-butter); --tone-ink: var(--bloom-butter-strong); }
+.tone-blue { --tone-bg: var(--bloom-blue); --tone-ink: var(--bloom-blue-strong); }
+.tone-rose { --tone-bg: var(--bloom-rose); --tone-ink: var(--bloom-rose-strong); }
+.tone-mint { --tone-bg: var(--bloom-mint); --tone-ink: var(--bloom-mint-strong); }
+.tone-neutral { --tone-bg: var(--bloom-neutral); --tone-ink: var(--bloom-neutral-strong); }

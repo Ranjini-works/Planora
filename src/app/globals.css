@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --font-sans: Switzer, var(--font-inter), Inter, Helvetica, Arial, sans-serif;
+
+  --color-canvas: var(--bloom-canvas);
+  --color-surface: var(--bloom-surface);
+  --color-surface-soft: var(--bloom-surface-soft);
+  --color-sidebar: var(--bloom-sidebar);
+  --color-sidebar-soft: var(--bloom-sidebar-soft);
+  --color-sidebar-text: var(--bloom-sidebar-text);
+  --color-sidebar-muted: var(--bloom-sidebar-muted);
+  --color-ink: var(--bloom-text);
+  --color-muted: var(--bloom-text-muted);
+  --color-subtle: var(--bloom-text-subtle);
+  --color-line: var(--bloom-border);
+  --color-line-strong: var(--bloom-border-strong);
+  --color-focus: var(--bloom-focus);
+
+  --color-lavender: var(--bloom-lavender);
+  --color-lavender-strong: var(--bloom-lavender-strong);
+  --color-sage: var(--bloom-sage);
+  --color-sage-strong: var(--bloom-sage-strong);
+  --color-peach: var(--bloom-peach);
+  --color-peach-strong: var(--bloom-peach-strong);
+  --color-butter: var(--bloom-butter);
+  --color-butter-strong: var(--bloom-butter-strong);
+  --color-sky: var(--bloom-blue);
+  --color-sky-strong: var(--bloom-blue-strong);
+  --color-rose: var(--bloom-rose);
+  --color-rose-strong: var(--bloom-rose-strong);
+  --color-mint: var(--bloom-mint);
+  --color-mint-strong: var(--bloom-mint-strong);
+  --color-neutral: var(--bloom-neutral);
+  --color-neutral-strong: var(--bloom-neutral-strong);
+
+  --color-danger: var(--bloom-danger);
+  --color-danger-soft: var(--bloom-danger-soft);
+  --color-success: var(--bloom-success);
+  --color-warning: var(--bloom-warning);
+  --color-warning-soft: var(--bloom-warning-soft);
+
+  --color-cal-bg: var(--bloom-cal-bg);
+  --color-cal-panel: var(--bloom-cal-panel);
+  --color-cal-panel-2: var(--bloom-cal-panel-2);
+  --color-cal-text: var(--bloom-cal-text);
+  --color-cal-muted: var(--bloom-cal-muted);
+  --color-cal-lime: var(--bloom-cal-lime);
+  --color-cal-lime-2: var(--bloom-cal-lime-2);
+  --color-cal-header: var(--bloom-cal-header);
+
+  --radius-card: var(--bloom-radius-card);
+  --radius-control: var(--bloom-radius-control);
+  --shadow-card: var(--bloom-shadow-card);
+  --shadow-lift: var(--bloom-shadow-lift);
+  --shadow-pop: var(--bloom-shadow-pop);
+  --ease-bloom: var(--bloom-ease);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--bloom-canvas);
+    color: var(--bloom-text);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid var(--bloom-focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--bloom-lavender);
+  }
+  input, textarea, select, button {
+    font: inherit;
+    color: inherit;
+  }
+  button, a, [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  button:not(:disabled), [role="button"] { cursor: pointer; }
+  /* iOS zooms into inputs smaller than 16px; keep fields at 16px on phones. */
+  @media (max-width: 639px) {
+    input, select, textarea { font-size: 16px !important; }
+  }
+  dialog::backdrop {
+    background: rgba(28, 25, 22, 0.42);
+    backdrop-filter: blur(2px);
+  }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  /* Medium/emphasised UI text from the brief: 16px / 600 / 24px */
+  .text-emph { font-size: 16px; font-weight: 600; line-height: 24px; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bloom-text-muted);
+  }
+  .card {
+    background: var(--bloom-surface);
+    border: 1px solid var(--bloom-border);
+    border-radius: var(--bloom-radius-card);
+    box-shadow: var(--bloom-shadow-card);
+  }
+  .card-soft {
+    background: var(--tone-bg, var(--bloom-surface-soft));
+    border: 1px solid color-mix(in oklab, var(--tone-ink, var(--bloom-border)) 18%, transparent);
+    border-radius: var(--bloom-radius-card);
+  }
+  .lift { transition: transform 200ms var(--bloom-ease), box-shadow 200ms var(--bloom-ease); }
+  .lift:hover { transform: translateY(-2px); box-shadow: var(--bloom-shadow-lift); }
+  .press:active { transform: scale(0.97); }
+  .field {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 12px;
+    background: #fff;
+    border: 1px solid var(--bloom-border-strong);
+    border-radius: var(--bloom-radius-control);
+    transition: border-color 150ms, box-shadow 150ms;
+  }
+  .field:focus { outline: none; border-color: var(--bloom-focus); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bloom-focus) 22%, transparent); }
+  .field::placeholder { color: var(--bloom-text-subtle); }
+  .field:disabled { opacity: 0.6; }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--bloom-border-strong) transparent; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .skeleton {
+    background: linear-gradient(90deg, var(--bloom-surface-soft) 0%, #f8f5ef 50%, var(--bloom-surface-soft) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+    border-radius: 10px;
+  }
+  .prose-bloom { line-height: 1.7; font-size: 16px; }
+  .prose-bloom h1 { font-size: 1.6em; font-weight: 700; margin: 0.8em 0 0.4em; letter-spacing: -0.01em; }
+  .prose-bloom h2 { font-size: 1.3em; font-weight: 700; margin: 0.8em 0 0.4em; }
+  .prose-bloom h3 { font-size: 1.1em; font-weight: 650; margin: 0.8em 0 0.3em; }
+  .prose-bloom p { margin: 0.5em 0; }
+  .prose-bloom ul { list-style: disc; padding-left: 1.4em; margin: 0.5em 0; }
+  .prose-bloom ol { list-style: decimal; padding-left: 1.4em; margin: 0.5em 0; }
+  .prose-bloom li.task-list-item { list-style: none; margin-left: -1.2em; }
+  .prose-bloom li.task-list-item input { margin-right: 0.5em; accent-color: var(--bloom-sage-strong); }
+  .prose-bloom blockquote { border-left: 3px solid var(--bloom-lavender-strong); padding-left: 1em; color: var(--bloom-text-muted); margin: 0.8em 0; font-style: italic; }
+  .prose-bloom a { color: var(--bloom-lavender-strong); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-bloom code { background: var(--bloom-surface-soft); padding: 0.1em 0.35em; border-radius: 6px; font-size: 0.9em; }
+  .prose-bloom pre { background: var(--bloom-surface-soft); padding: 0.8em 1em; border-radius: 12px; overflow-x: auto; }
+  .prose-bloom hr { border-color: var(--bloom-border); margin: 1.2em 0; }
+  .prose-bloom strong { font-weight: 650; }
+  .prose-bloom table { border-collapse: collapse; }
+  .prose-bloom td, .prose-bloom th { border: 1px solid var(--bloom-border); padding: 4px 8px; }
+}
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.animate-fade-up { animation: fade-up 360ms var(--bloom-ease) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px) scale(0.995); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+.animate-page { animation: page-in 420ms var(--bloom-ease) both; }
+/* Cards inside a page cascade in slightly after the page itself. */
+.animate-page :is(.card, .card-soft) { animation: fade-up 480ms var(--bloom-ease) both; }
+.animate-page :is(.card, .card-soft):nth-child(2) { animation-delay: 40ms; }
+.animate-page :is(.card, .card-soft):nth-child(3) { animation-delay: 80ms; }
+.animate-page :is(.card, .card-soft):nth-child(4) { animation-delay: 120ms; }
+.animate-pop { animation: pop 320ms var(--bloom-ease); }
+.animate-toast { animation: toast-in 260ms var(--bloom-ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
